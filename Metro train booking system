@@ -1,0 +1,55 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define FARE_PER_STATION 10
+const char* stations[] = {
+    "Central", "Airport", "Business Park", "Stadium", "Downtown", "West End"
+};
+int total_stations = 6;
+void viewStations() {
+    printf("\n--- Available Stations ---\n");
+    for (int i = 0; i < total_stations; i++) {
+        printf("%d. %s\n", i + 1, stations[i]);
+    }
+}
+void bookTicket() {
+    int start, end, distance;
+    char name[50];
+    viewStations();
+    printf("\nEnter passenger name: ");
+    scanf("%s", name);
+    printf("Enter Source Station Number: ");
+    scanf("%d", &start);
+    printf("Enter Destination Station Number: ");
+    scanf("%d", &end);
+    if (start < 1 || start > total_stations || end < 1 || end > total_stations || start == end) {
+        printf("\nInvalid station selection. Please try again.\n");
+        return;
+    }
+    distance = abs(start - end);
+    int total_fare = distance * FARE_PER_STATION;
+    printf("\n--- Ticket Confirmed ---\n");
+    printf("Passenger: %s\n", name);
+    printf("From: %s\n", stations[start - 1]);
+    printf("To: %s\n", stations[end - 1]);
+    printf("Total Fare: $%d\n", total_fare);
+    printf("------------------------\n");
+}
+int main() {
+    int choice;
+    while (1) {
+        printf("\nMETRO BOOKING SYSTEM \n");
+        printf("1. View Stations\n");
+        printf("2. Book Ticket & Calculate Fare\n");
+        printf("3. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1: viewStations(); break;
+            case 2: bookTicket(); break;
+            case 3: exit(0);
+            default: printf("Invalid choice!\n");
+        }
+    }
+    return 0;
+}
